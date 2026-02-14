@@ -1,0 +1,791 @@
+/* ========== CSS Reset & Global Styles ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color Palette */
+  --pink-50: #fff0f5;
+  --pink-100: #ffe0ec;
+  --pink-200: #ffb8d4;
+  --pink-300: #ff8ab8;
+  --pink-400: #ff5c9a;
+  --pink-500: #ff2d7c;
+  --pink-600: #e6005e;
+  --rose-glow: rgba(255, 105, 180, 0.3);
+  --rose-glow-strong: rgba(255, 105, 180, 0.5);
+
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-glow: rgba(34, 197, 94, 0.4);
+
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-glow: rgba(239, 68, 68, 0.4);
+
+  --white: #ffffff;
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-30: rgba(255, 255, 255, 0.3);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-dreamy: 0 20px 60px rgba(255, 105, 180, 0.2);
+
+  /* Typography */
+  --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-cursive: 'Dancing Script', cursive;
+
+  /* Transitions */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Safe-area insets (iOS notch/home indicator) */
+  --safe-top: env(safe-area-inset-top);
+  --safe-right: env(safe-area-inset-right);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(135deg,
+      #fce4f0 0%,
+      #ffd6e7 25%,
+      #ffe0ec 50%,
+      #ffeaf3 75%,
+      #fff5f9 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
+}
+
+/* ========== Background Gradient Animation ========== */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  25% {
+    background-position: 50% 0%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  75% {
+    background-position: 50% 100%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ========== Floating Hearts ========== */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -60px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 2px 6px rgba(255, 105, 180, 0.3));
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  90% {
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(720deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ========== Floating Image Hearts ========== */
+.floating-image-hearts {
+  z-index: 1;
+}
+
+.success-screen .floating-image-hearts {
+  z-index: 2;
+}
+
+.image-heart {
+  position: absolute;
+  bottom: -100px;
+  opacity: 0;
+  animation: floatUpImage linear infinite;
+  filter: drop-shadow(0 4px 12px rgba(255, 105, 180, 0.5));
+}
+
+.image-heart img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(50% 100%,
+      3% 55%,
+      0% 40%,
+      0% 28%,
+      3% 18%,
+      10% 10%,
+      18% 5%,
+      28% 3%,
+      38% 5%,
+      46% 12%,
+      50% 20%,
+      54% 12%,
+      62% 5%,
+      72% 3%,
+      82% 5%,
+      90% 10%,
+      97% 18%,
+      100% 28%,
+      100% 40%,
+      97% 55%,
+      50% 100%);
+}
+
+@keyframes floatUpImage {
+  0% {
+    transform: translateY(0) rotate(var(--start-rotation, 0deg)) scale(0.6);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.85;
+  }
+
+  25% {
+    transform: translateY(-28vh) rotate(calc(var(--start-rotation, 0deg) + 15deg)) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: translateY(-55vh) rotate(calc(var(--start-rotation, 0deg) - 10deg)) scale(1);
+  }
+
+  75% {
+    transform: translateY(-83vh) rotate(calc(var(--start-rotation, 0deg) + 8deg)) scale(0.8);
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translateY(-115vh) rotate(calc(var(--start-rotation, 0deg) + 20deg)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ========== Main Card ========== */
+.valentine-card {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 3rem 2.5rem;
+  max-width: 520px;
+  width: 90%;
+  background: var(--white-90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 32px;
+  border: 1px solid var(--white-60);
+  box-shadow: var(--shadow-dreamy), var(--shadow-soft);
+  animation: cardEntrance 1s var(--ease-bounce) forwards;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+}
+
+@keyframes cardEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========== Heading ========== */
+.valentine-heading {
+  font-family: var(--font-cursive);
+  font-size: 2.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-600), #c2185b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  animation: textPulse 3s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.valentine-subtitle {
+  font-size: 1rem;
+  color: var(--pink-400);
+  font-weight: 500;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+}
+
+/* ========== Funny Message ========== */
+.funny-message {
+  font-size: 1.1rem;
+  color: var(--pink-500);
+  font-weight: 600;
+  margin-bottom: 1.8rem;
+  min-height: 1.8rem;
+  animation: messagePop 0.4s var(--ease-bounce);
+}
+
+@keyframes messagePop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ========== Buttons Container ========== */
+.buttons-container {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 80px;
+}
+
+/* ========== Shared Button Styles ========== */
+.btn {
+  padding: 1rem 2.2rem;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s var(--ease-bounce);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* ========== Yes Button ========== */
+.btn-yes {
+  background: linear-gradient(135deg, var(--green-400), var(--green-500), var(--green-600));
+  color: var(--white);
+  box-shadow: 0 6px 24px var(--green-glow), 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: yesPulse 2s ease-in-out infinite;
+}
+
+.btn-yes:active {
+  transform: scale(1.02) translateY(0);
+}
+
+@keyframes yesPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 6px 24px var(--green-glow), 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 8px 32px rgba(34, 197, 94, 0.6), 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* ========== No Button ========== */
+.btn-no {
+  background: linear-gradient(135deg, var(--red-400), var(--red-500), var(--red-600));
+  color: var(--white);
+  box-shadow: 0 6px 24px var(--red-glow), 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.15s var(--ease-bounce);
+  user-select: none;
+}
+
+.btn-no.runaway {
+  position: fixed;
+  z-index: 9999;
+  transition: all 0.05s linear;
+}
+
+.btn-no.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.5);
+}
+
+/* ========== Attempt Counter ========== */
+.attempt-counter {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--pink-300);
+  font-weight: 500;
+}
+
+/* ========== Success Screen — Scrollable "I Love You" ========== */
+.success-screen-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  animation: successFadeIn 0.6s var(--ease-smooth) forwards;
+}
+
+.success-scroll-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Individual Slides ---------- */
+.love-slide {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.love-slide-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.love-slide-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.love-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.25) 0%,
+      rgba(0, 0, 0, 0.50) 50%,
+      rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Final slide dark gradient background */
+.love-slide-final {
+  background: linear-gradient(135deg,
+      #1a0011 0%,
+      #2d0020 30%,
+      #400030 60%,
+      #1a0011 100%);
+}
+
+.love-slide-overlay-final {
+  background: radial-gradient(ellipse at center,
+      rgba(255, 105, 180, 0.15) 0%,
+      transparent 70%);
+}
+
+/* ---------- Slide Content (Word) ---------- */
+.love-slide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.love-slide-word {
+  font-family: var(--font-cursive);
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(255, 105, 180, 0.5),
+    0 0 120px rgba(255, 105, 180, 0.2);
+  animation: wordReveal 1s var(--ease-bounce) both;
+  letter-spacing: 2px;
+}
+
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.7);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.love-slide-heart {
+  font-size: 3rem;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.25);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.15);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Scroll Hint ---------- */
+.scroll-hint {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  animation: hintFadeIn 1s ease 1.5s both;
+}
+
+.scroll-hint-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--white-60);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.scroll-hint-arrow {
+  font-size: 1.2rem;
+  color: var(--white-60);
+  animation: bounceDown 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes hintFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes bounceDown {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Final Slide — Success Content ---------- */
+.love-slide-final .success-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  animation: successBounce 0.8s var(--ease-bounce) 0.3s forwards;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes successBounce {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-emoji {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  animation: emojiDance 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes emojiDance {
+
+  0%,
+  100% {
+    transform: rotate(-10deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(10deg) scale(1.1);
+  }
+
+  50% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  75% {
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+
+.success-heading {
+  font-family: var(--font-cursive);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 105, 180, 0.4);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.success-subtext {
+  font-size: 1.1rem;
+  color: var(--white);
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.success-hearts {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  animation: heartsFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes heartsFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ========== Confetti Canvas ========== */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 600px) {
+  .valentine-card {
+    padding: 2rem 1.5rem;
+    border-radius: 24px;
+    width: 92%;
+  }
+
+  .valentine-heading {
+    font-size: 2rem;
+  }
+
+  .valentine-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .funny-message {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    padding: 0.85rem 1.8rem;
+    font-size: 1.05rem;
+  }
+
+  .buttons-container {
+    gap: 1rem;
+  }
+
+  .love-slide-word {
+    font-size: 4rem;
+  }
+
+  .love-slide-heart {
+    font-size: 2.2rem;
+  }
+
+  .love-slide-final .success-content {
+    padding: 1.5rem 1rem;
+    max-width: 92vw;
+  }
+
+  .success-heading {
+    font-size: 1.8rem;
+  }
+
+  .success-emoji {
+    font-size: 3.5rem;
+  }
+
+  .success-subtext {
+    font-size: 1rem;
+  }
+
+  .success-hearts {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .valentine-heading {
+    font-size: 1.7rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-height: 700px) {
+  #root {
+    align-items: flex-start;
+  }
+
+  .valentine-card {
+    margin-top: 4vh;
+    margin-bottom: 4vh;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-yes:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 10px 36px var(--green-glow), 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-no:hover {
+    box-shadow: 0 10px 36px var(--red-glow), 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
